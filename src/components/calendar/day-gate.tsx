@@ -6,12 +6,17 @@ import { ChevronLeft, Lock } from "lucide-react";
 import { site } from "@/content/site";
 import { useLimaClock } from "@/hooks/use-lima-clock";
 import { isDayUnlocked } from "@/lib/advent";
+import { isLocalPreview } from "@/lib/preview";
 import { Ornament } from "@/components/ornament";
 
 export function DayGate({ day, children }: { day: number; children: ReactNode }) {
   const now = useLimaClock();
 
   if (!now) {
+    if (isLocalPreview) {
+      return <>{children}</>;
+    }
+
     return (
       <div className="letter-paper w-full max-w-md rounded-[22px] border border-gold/35 px-7 py-12 text-center shadow-soft">
         <Ornament />
@@ -26,7 +31,7 @@ export function DayGate({ day, children }: { day: number; children: ReactNode })
     );
   }
 
-  if (!isDayUnlocked(day, now)) {
+  if (!isLocalPreview && !isDayUnlocked(day, now)) {
     return (
       <div className="letter-paper w-full max-w-md rounded-[22px] border border-gold/35 px-7 py-10 text-center shadow-soft">
         <Ornament />

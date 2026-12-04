@@ -1,6 +1,8 @@
 import type { DayExperience } from "@/components/days/types";
 import { Day01 } from "@/components/days/day-01";
 import { Day02 } from "@/components/days/day-02";
+import { Day03 } from "@/components/days/day-03";
+import { Day04 } from "@/components/days/day-04";
 
 export const adventDays: DayExperience[] = [
   {
@@ -12,6 +14,16 @@ export const adventDays: DayExperience[] = [
     day: 2,
     title: "Nuestra segunda cita",
     Component: Day02,
+  },
+  {
+    day: 3,
+    title: "El día en que te convertiste en mi enamorada",
+    Component: Day03,
+  },
+  {
+    day: 4,
+    title: "Mis días favoritos eran los que podía verte",
+    Component: Day04,
   },
 ];
 

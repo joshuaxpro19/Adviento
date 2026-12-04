@@ -8,6 +8,7 @@ import { Lock, Sparkles } from "lucide-react";
 import { site } from "@/content/site";
 import { useLimaClock } from "@/hooks/use-lima-clock";
 import { ADVENT_DAYS, getAdventProgress, isDayUnlocked } from "@/lib/advent";
+import { isLocalPreview } from "@/lib/preview";
 import { cn } from "@/lib/cn";
 
 export type CalendarDayMeta = {
@@ -55,7 +56,7 @@ export function AdventCalendar({ days }: { days: CalendarDayMeta[] }) {
   const handleDay = (day: number) => {
     const current = new Date();
 
-    if (!isDayUnlocked(day, current)) {
+    if (!isLocalPreview && !isDayUnlocked(day, current)) {
       showMessage(site.calendar.locked(day), day);
       return;
     }
@@ -92,7 +93,9 @@ export function AdventCalendar({ days }: { days: CalendarDayMeta[] }) {
       <div className="mt-4 grid w-full max-w-4xl grid-cols-4 gap-2 sm:mt-5 sm:grid-cols-6 sm:gap-3.5 lg:grid-cols-8">
         {Array.from({ length: ADVENT_DAYS }, (_, index) => {
           const day = index + 1;
-          const unlocked = now ? isDayUnlocked(day, now) && contentDays.has(day) : false;
+          const unlocked = now
+            ? (isLocalPreview || isDayUnlocked(day, now)) && contentDays.has(day)
+            : false;
           const isToday = progress?.started && progress.currentDay === day;
 
           return (

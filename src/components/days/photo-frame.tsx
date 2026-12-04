@@ -7,6 +7,7 @@ type PhotoFrameProps = {
   width: number;
   height: number;
   caption: string;
+  wide?: boolean;
   className?: string;
 };
 
@@ -16,12 +17,14 @@ export function PhotoFrame({
   width,
   height,
   caption,
+  wide = false,
   className,
 }: PhotoFrameProps) {
   return (
     <figure
       className={cn(
-        "mx-auto max-w-[18rem] rounded-[12px] border border-gold/40 bg-[#fbf6ee] p-2.5 pb-4 shadow-soft",
+        "mx-auto rounded-[12px] border border-gold/40 bg-[#fbf6ee] p-2.5 pb-4 shadow-soft",
+        wide ? "max-w-[23rem]" : "max-w-[18rem]",
         className,
       )}
     >
@@ -32,7 +35,7 @@ export function PhotoFrame({
           width={width}
           height={height}
           quality={85}
-          sizes="(max-width: 640px) 70vw, 288px"
+          sizes={wide ? "(max-width: 640px) 80vw, 368px" : "(max-width: 640px) 70vw, 288px"}
           className="h-auto w-full object-cover"
         />
       </div>
