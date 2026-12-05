@@ -3,6 +3,7 @@ import { Day01 } from "@/components/days/day-01";
 import { Day02 } from "@/components/days/day-02";
 import { Day03 } from "@/components/days/day-03";
 import { Day04 } from "@/components/days/day-04";
+import { Day05 } from "@/components/days/day-05";
 
 export const adventDays: DayExperience[] = [
   {
@@ -24,6 +25,11 @@ export const adventDays: DayExperience[] = [
     day: 4,
     title: "Mis días favoritos eran los que podía verte",
     Component: Day04,
+  },
+  {
+    day: 5,
+    title: "La carta que preparé con tanto cariño",
+    Component: Day05,
   },
 ];
 
