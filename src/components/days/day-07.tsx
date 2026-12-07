@@ -17,7 +17,7 @@ const songs = [
     src: "/dias/dia-7/morena-mia.mp4",
     orientation: "portrait" as const,
     description:
-      "Esta fue una de esas canciones que me hacían pensar en ti y en lo mucho que me gustabas. Tiene ese toque coqueto y romántico que me encanta, y simplemente me daban ganas de dedicártela. Porque sí, mi morena hermosa, hasta las canciones terminaban recordándome a ti. JAJAJA.",
+      "JAJAJA, empezamos con esta. No sé si te acuerdas de cuando te la dediqué, pero es que tiene ese aire tan coqueto que me hacía pensar en ti. Me gustaba escucharla y tenerte en mente, porque para qué voy a mentirte, me encantaba esa mujer que tenía como enamorada. Y sí, mi morena, esta canción tenía destinataria y eras tú.",
   },
   {
     number: "02",
@@ -26,7 +26,7 @@ const songs = [
     src: "/dias/dia-7/sirena-sin-bandera.mp4",
     orientation: "portrait" as const,
     description:
-      "Esta canción me recuerda a esa etapa en la que empezábamos a conocernos y cada vez me gustabas un poquito más. Cuando todavía estábamos descubriendo tantas cosas el uno del otro y yo disfrutaba cada oportunidad de acercarme a ti. Tiene ese sentimiento bonito de ilusión que acompañó nuestras primeras semanas.",
+      "Esta tiene un lugarcito especial porque me recuerda a cuando recién empezábamos a conocernos. A esa etapa en la que todavía estaba descubriendo cómo eras, en la que cada conversación me daba más ganas de seguir conociéndote y en la que me emocionaba cualquier oportunidad de verte. Creo que por eso quería dedicártela: porque en ese momento me tenías bastante ilusionado y cada vez me gustabas más.",
   },
   {
     number: "03",
@@ -35,7 +35,7 @@ const songs = [
     src: "/dias/dia-7/remember-the-time.mp4",
     orientation: "landscape" as const,
     description:
-      "Y esta canción tiene algo especial: me gusta porque me hace pensar en todos esos momentos que hemos compartido y que, con el tiempo, terminan convirtiéndose en recuerdos que uno guarda con muchísimo cariño. Me hace pensar en nuestra historia, en todo lo que hemos vivido y en esas pequeñas cosas que quizás en su momento parecían simples, pero que hoy significan muchísimo para mí. Porque si algo quiero es que, cuando la escuches, también recuerdes algunos de nuestros momentos juntos.",
+      "Esta la quiero dejar aquí porque me gusta mucho esa sensación de recordar algo bonito y volver a sentir un poquito de lo que viviste en ese momento. Y ahora que pienso en nosotros, hay tantas cosas que me gustaría volver a vivir, aunque sea por un ratito: nuestras primeras salidas, las primeras veces que nos tomamos de la mano, nuestras tonterías y todos esos momentos que hemos ido guardando. No cambiaría lo que hemos vivido, pero sí me encantaría poder visitar algunos de esos recuerdos de vez en cuando.",
   },
 ];
 
