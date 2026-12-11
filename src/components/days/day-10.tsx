@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BookOpen, ChevronLeft } from "lucide-react";
 import { Ornament } from "@/components/ornament";
 import { PoemBook } from "@/components/days/poem-book";
-import { poems } from "@/content/day-11-poems";
+import { poems } from "@/content/day-10-poems";
 import { site } from "@/content/site";
 
 const intro = [
@@ -12,12 +12,12 @@ const intro = [
   "Así que, guapa, hoy quiero que leas estos poemas. Son para ti, porque inevitablemente, entre tantas palabras, siempre termino encontrándote.",
 ];
 
-export function Day11() {
+export function Day10() {
   return (
     <article className="w-full">
       <header className="flex flex-col items-center text-center">
         <div className="flex h-16 w-16 flex-col items-center justify-center rounded-full border border-gold/50 bg-cream/70 shadow-soft">
-          <span className="font-display text-2xl leading-none text-burgundy">11</span>
+          <span className="font-display text-2xl leading-none text-burgundy">10</span>
           <span className="mt-1 text-[0.45rem] uppercase tracking-[0.28em] text-forest/60">
             Poemas
           </span>
@@ -68,7 +68,7 @@ export function Day11() {
       <footer className="mt-10 flex flex-col items-center gap-5 text-center">
         <Ornament />
         <p className="text-[0.5rem] uppercase tracking-[0.3em] text-forest/50">
-          Entre versos, tú · Día 11
+          Entre versos, tú · Día 10
         </p>
         <p className="font-script text-lg italic leading-snug text-espresso/60">
           {site.letter.signature}

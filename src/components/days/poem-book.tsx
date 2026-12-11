@@ -9,7 +9,7 @@ import {
 } from "react";
 import { AnimatePresence, motion, type Variants } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { Poem } from "@/content/day-11-poems";
+import type { Poem } from "@/content/day-10-poems";
 import { cn } from "@/lib/cn";
 
 type PoemBookProps = {
