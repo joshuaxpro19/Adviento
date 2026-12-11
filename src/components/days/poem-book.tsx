@@ -19,9 +19,9 @@ type PoemBookProps = {
 const pageVariants: Variants = {
   enter: (direction: number) => ({
     opacity: 0,
-    x: direction * 54,
-    rotateY: direction * -7,
-    scale: 0.985,
+    x: direction * 46,
+    rotateY: direction * -6,
+    scale: 0.99,
   }),
   center: {
     opacity: 1,
@@ -31,15 +31,16 @@ const pageVariants: Variants = {
   },
   exit: (direction: number) => ({
     opacity: 0,
-    x: direction * -54,
-    rotateY: direction * 7,
-    scale: 0.985,
+    x: direction * -46,
+    rotateY: direction * 6,
+    scale: 0.99,
   }),
 };
 
 export function PoemBook({ poems }: PoemBookProps) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [hasInteracted, setHasInteracted] = useState(false);
   const bookRef = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
@@ -51,6 +52,7 @@ export function PoemBook({ poems }: PoemBookProps) {
         return;
       }
 
+      setHasInteracted(true);
       setDirection(clamped > index ? 1 : -1);
       setIndex(clamped);
 
@@ -114,8 +116,8 @@ export function PoemBook({ poems }: PoemBookProps) {
     const deltaY = touch.clientY - start.y;
 
     if (
-      Math.abs(deltaX) < 45 ||
-      Math.abs(deltaX) < Math.abs(deltaY) * 1.25
+      Math.abs(deltaX) < 40 ||
+      Math.abs(deltaX) < Math.abs(deltaY) * 1.2
     ) {
       return;
     }
@@ -138,17 +140,54 @@ export function PoemBook({ poems }: PoemBookProps) {
   }
 
   const isFinal = index === poems.length - 1;
+  const showDiscoveryHint = index === 0 && !hasInteracted;
 
   return (
-    <div ref={bookRef} className="scroll-mt-6">
+    <div ref={bookRef} data-poem-book className="scroll-mt-6">
+      {showDiscoveryHint ? (
+        <motion.div
+          initial={{ opacity: 0, y: 5 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
+          className="mx-auto mb-2 flex w-full max-w-2xl items-center justify-center gap-2 px-2"
+        >
+          <motion.span
+            aria-hidden="true"
+            animate={{ x: [0, -4, 0], opacity: [0.45, 1, 0.45] }}
+            transition={{
+              duration: 1.8,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            <ChevronLeft className="h-3.5 w-3.5 text-gold" />
+          </motion.span>
+          <span className="text-center text-[0.55rem] font-bold uppercase leading-relaxed tracking-[0.18em] text-burgundy/75">
+            Desliza para descubrir los poemas
+          </span>
+          <motion.span
+            aria-hidden="true"
+            animate={{ x: [0, 4, 0], opacity: [0.45, 1, 0.45] }}
+            transition={{
+              duration: 1.8,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            <ChevronRight className="h-3.5 w-3.5 text-gold" />
+          </motion.span>
+        </motion.div>
+      ) : null}
+
       <div
+        data-poem-viewport
         className="relative mx-auto w-full max-w-2xl"
-        style={{ perspective: 1200 }}
+        style={{ perspective: 1100 }}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         onTouchCancel={handleTouchCancel}
       >
-        <AnimatePresence mode="wait" initial={false} custom={direction}>
+        <AnimatePresence mode="popLayout" initial={false} custom={direction}>
           <motion.article
             key={index}
             custom={direction}
@@ -156,10 +195,10 @@ export function PoemBook({ poems }: PoemBookProps) {
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{ duration: 0.45, ease: "easeInOut" }}
+            transition={{ duration: 0.32, ease: "easeInOut" }}
             style={{ transformStyle: "preserve-3d", touchAction: "pan-y" }}
             className={cn(
-              "relative min-h-[30rem] overflow-hidden rounded-[20px] border px-4 pb-5 pt-6 shadow-paper sm:min-h-[34rem] sm:px-10 sm:pb-7 sm:pt-9",
+              "relative flex min-h-[22rem] flex-col overflow-hidden rounded-[20px] border px-4 pb-4 pt-5 shadow-paper sm:min-h-[28rem] sm:px-9 sm:pb-6 sm:pt-7",
               isFinal
                 ? "border-gold/55 bg-burgundy text-cream"
                 : "border-gold/40 bg-[#fbf6ee]",
@@ -188,84 +227,82 @@ export function PoemBook({ poems }: PoemBookProps) {
               )}
             />
 
-            <div className="relative flex min-h-[calc(30rem-2.75rem)] flex-col sm:min-h-[calc(34rem-4rem)]">
-              <div
+            <div
+              className={cn(
+                "flex items-center justify-between gap-4 text-[0.5rem] uppercase tracking-[0.22em] sm:text-[0.52rem] sm:tracking-[0.26em]",
+                isFinal ? "text-cream/55" : "text-forest/45",
+              )}
+            >
+              <span>Poema {String(index + 1).padStart(2, "0")}</span>
+              <span className={isFinal ? "text-cream/65" : "text-forest/55"}>
+                Página {index + 1} de {poems.length}
+              </span>
+            </div>
+
+            <h2
+              className={cn(
+                "mt-5 text-balance text-center font-display text-[clamp(1.4rem,5vw,1.95rem)] font-medium leading-tight",
+                isFinal ? "text-cream" : "text-burgundy",
+              )}
+            >
+              {poem.title}
+            </h2>
+
+            <div className="mx-auto mt-3 flex items-center gap-2">
+              <span
+                className={cn("h-px w-7", isFinal ? "bg-gold/60" : "bg-gold/45")}
+              />
+              <span
                 className={cn(
-                  "flex items-center justify-between gap-4 text-[0.46rem] uppercase tracking-[0.24em] sm:text-[0.5rem] sm:tracking-[0.28em]",
-                  isFinal ? "text-cream/55" : "text-forest/45",
+                  "h-1 w-1 rotate-45",
+                  isFinal ? "bg-gold/80" : "bg-gold/65",
+                )}
+              />
+              <span
+                className={cn("h-px w-7", isFinal ? "bg-gold/60" : "bg-gold/45")}
+              />
+            </div>
+
+            <div className="flex flex-1 flex-col pb-6 pt-5 sm:pb-7 sm:pt-6">
+              <p
+                className={cn(
+                  "mx-auto w-full max-w-[27rem] whitespace-pre-wrap break-words text-left font-script text-[1.15rem] font-medium leading-[1.8] sm:text-[1.3rem]",
+                  isFinal ? "text-cream/90" : "text-espresso/85",
                 )}
               >
-                <span>Poema {String(index + 1).padStart(2, "0")}</span>
-                <span>Entre versos, tú</span>
-              </div>
+                {poem.verses}
+              </p>
+            </div>
 
-              <h2
-                className={cn(
-                  "mt-7 text-balance text-center font-display text-[clamp(1.45rem,5.2vw,2.05rem)] font-medium leading-tight",
-                  isFinal ? "text-cream" : "text-burgundy",
-                )}
-              >
-                {poem.title}
-              </h2>
-
-              <div className="mx-auto mt-4 flex items-center gap-2">
-                <span
-                  className={cn("h-px w-7", isFinal ? "bg-gold/60" : "bg-gold/45")}
-                />
+            <div
+              className={cn(
+                "mt-auto flex items-center justify-between gap-4 border-t pt-3 text-[0.46rem] uppercase tracking-[0.2em] sm:text-[0.5rem]",
+                isFinal
+                  ? "border-cream/15 text-cream/50"
+                  : "border-gold/20 text-forest/45",
+              )}
+            >
+              <span>Entre versos, tú</span>
+              <span aria-hidden="true" className="flex items-center gap-1.5">
                 <span
                   className={cn(
-                    "h-1 w-1 rotate-45",
-                    isFinal ? "bg-gold/80" : "bg-gold/65",
+                    "h-1 w-1 rounded-full",
+                    isFinal ? "bg-gold/80" : "bg-gold/60",
                   )}
                 />
                 <span
-                  className={cn("h-px w-7", isFinal ? "bg-gold/60" : "bg-gold/45")}
-                />
-              </div>
-
-              <div className="flex flex-1 flex-col justify-center py-8 sm:py-10">
-                <p
                   className={cn(
-                    "mx-auto w-full max-w-[27rem] whitespace-pre-wrap break-words text-left font-script text-[1.12rem] font-medium leading-[1.9] sm:text-[1.32rem]",
-                    isFinal ? "text-cream/90" : "text-espresso/85",
+                    "h-1 w-1 rounded-full",
+                    isFinal ? "bg-gold/45" : "bg-gold/35",
                   )}
-                >
-                  {poem.verses}
-                </p>
-              </div>
-
-              <div
-                className={cn(
-                  "flex items-center justify-between gap-4 border-t pt-4 text-[0.46rem] uppercase tracking-[0.22em] sm:text-[0.5rem]",
-                  isFinal
-                    ? "border-cream/15 text-cream/50"
-                    : "border-gold/20 text-forest/45",
-                )}
-              >
-                <span>
-                  Página {index + 1} de {poems.length}
-                </span>
-                <span aria-hidden="true" className="flex items-center gap-1.5">
-                  <span
-                    className={cn(
-                      "h-1 w-1 rounded-full",
-                      isFinal ? "bg-gold/80" : "bg-gold/60",
-                    )}
-                  />
-                  <span
-                    className={cn(
-                      "h-1 w-1 rounded-full",
-                      isFinal ? "bg-gold/45" : "bg-gold/35",
-                    )}
-                  />
-                  <span
-                    className={cn(
-                      "h-1 w-1 rounded-full",
-                      isFinal ? "bg-gold/25" : "bg-gold/20",
-                    )}
-                  />
-                </span>
-              </div>
+                />
+                <span
+                  className={cn(
+                    "h-1 w-1 rounded-full",
+                    isFinal ? "bg-gold/25" : "bg-gold/20",
+                  )}
+                />
+              </span>
             </div>
           </motion.article>
         </AnimatePresence>
@@ -277,7 +314,7 @@ export function PoemBook({ poems }: PoemBookProps) {
 
       <div
         aria-hidden="true"
-        className="mx-auto mt-4 flex w-full max-w-2xl gap-1.5"
+        className="mx-auto mt-3 flex w-full max-w-2xl gap-1.5"
       >
         {poems.map((_, poemIndex) => (
           <span
@@ -294,17 +331,17 @@ export function PoemBook({ poems }: PoemBookProps) {
         ))}
       </div>
 
-      <div className="mx-auto mt-3 flex w-full max-w-2xl items-center justify-between gap-3">
+      <div className="mx-auto mt-2.5 flex w-full max-w-2xl items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => goTo(index - 1)}
           disabled={index === 0}
           aria-label="Poema anterior"
           className={cn(
-            "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-3 py-2.5 text-[0.55rem] font-bold uppercase tracking-[0.18em] transition sm:px-5",
+            "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-3 py-2 text-[0.5rem] font-semibold uppercase tracking-[0.16em] transition sm:px-4",
             index === 0
               ? "cursor-default border-espresso/10 text-espresso/25"
-              : "border-burgundy/20 bg-cream/60 text-burgundy hover:border-burgundy/40 hover:bg-cream",
+              : "border-espresso/15 bg-cream/35 text-espresso/60 hover:border-burgundy/30 hover:text-burgundy",
           )}
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -313,13 +350,13 @@ export function PoemBook({ poems }: PoemBookProps) {
 
         <span
           aria-hidden="true"
-          className="text-center text-[0.46rem] uppercase tracking-[0.2em] text-forest/40"
+          className="text-center text-[0.5rem] uppercase leading-relaxed tracking-[0.16em] text-forest/40"
         >
           {isFinal ? (
             "Fin del libro"
           ) : (
             <>
-              <span className="sm:hidden">Desliza</span>
+              <span className="sm:hidden">Desliza para continuar</span>
               <span className="hidden sm:inline">Usa las flechas</span>
             </>
           )}
@@ -331,10 +368,10 @@ export function PoemBook({ poems }: PoemBookProps) {
           disabled={isFinal}
           aria-label="Poema siguiente"
           className={cn(
-            "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-3 py-2.5 text-[0.55rem] font-bold uppercase tracking-[0.18em] transition sm:px-5",
+            "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-3 py-2 text-[0.5rem] font-semibold uppercase tracking-[0.16em] transition sm:px-4",
             isFinal
               ? "cursor-default border-espresso/10 text-espresso/25"
-              : "border-burgundy/20 bg-cream/60 text-burgundy hover:border-burgundy/40 hover:bg-cream",
+              : "border-espresso/15 bg-cream/35 text-espresso/60 hover:border-burgundy/30 hover:text-burgundy",
           )}
         >
           <span className="hidden sm:inline">Siguiente</span>

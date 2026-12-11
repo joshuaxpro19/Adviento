@@ -22,28 +22,28 @@ export function Day10() {
             Poemas
           </span>
         </div>
-        <p className="mt-6 text-[0.55rem] uppercase tracking-[0.34em] text-forest/60">
+        <p className="mt-5 text-[0.55rem] uppercase tracking-[0.34em] text-forest/60">
           Nuestra historia
         </p>
-        <h1 className="mt-3 font-display text-[clamp(2.1rem,8vw,3.9rem)] font-medium leading-[0.95] tracking-[-0.03em] text-espresso">
+        <h1 className="mt-2 font-display text-[clamp(2.1rem,8vw,3.9rem)] font-medium leading-[0.95] tracking-[-0.03em] text-espresso">
           Entre versos
           <span className="mt-2 block font-script text-[clamp(2rem,8vw,3.6rem)] font-normal italic leading-[0.95] text-burgundy">
             tú
           </span>
         </h1>
-        <div className="mt-6">
+        <div className="mt-5">
           <Ornament />
         </div>
       </header>
 
-      <div className="letter-paper mt-9 rounded-[24px] border border-gold/35 px-5 py-8 shadow-paper sm:px-10 sm:py-11">
+      <div className="letter-paper mt-7 rounded-[24px] border border-gold/35 px-5 py-6 shadow-paper sm:px-10 sm:py-9">
         {intro.map((paragraph, index) => (
           <p
             key={paragraph}
             className={
               index === 0
-                ? "text-pretty text-[0.97rem] font-medium leading-[1.9] text-espresso/85 first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-display first-letter:text-[3.4rem] first-letter:leading-[0.72] first-letter:text-burgundy sm:text-[1.02rem]"
-                : "mt-5 text-pretty text-[0.97rem] leading-[1.9] text-espresso/80 sm:text-[1.02rem]"
+                ? "text-pretty text-[0.96rem] font-medium leading-[1.85] text-espresso/85 first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-display first-letter:text-[3.4rem] first-letter:leading-[0.72] first-letter:text-burgundy sm:text-[1.02rem]"
+                : "mt-4 text-pretty text-[0.96rem] leading-[1.85] text-espresso/80 sm:text-[1.02rem]"
             }
           >
             {paragraph}
@@ -51,8 +51,8 @@ export function Day10() {
         ))}
       </div>
 
-      <div className="mt-10">
-        <div className="mb-3 flex items-center justify-between gap-4 px-1">
+      <div className="mt-8">
+        <div className="mb-2 flex items-center justify-between gap-4 px-1">
           <p className="flex items-center gap-2 text-[0.5rem] uppercase tracking-[0.3em] text-forest/55">
             <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
             El libro
@@ -65,7 +65,7 @@ export function Day10() {
         <PoemBook poems={poems} />
       </div>
 
-      <footer className="mt-10 flex flex-col items-center gap-5 text-center">
+      <footer className="mt-8 flex flex-col items-center gap-4 text-center">
         <Ornament />
         <p className="text-[0.5rem] uppercase tracking-[0.3em] text-forest/50">
           Entre versos, tú · Día 10
