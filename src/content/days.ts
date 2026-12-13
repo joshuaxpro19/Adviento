@@ -11,6 +11,7 @@ import { Day09 } from "@/components/days/day-09";
 import { Day10 } from "@/components/days/day-10";
 import { Day11 } from "@/components/days/day-11";
 import { Day12 } from "@/components/days/day-12";
+import { Day13 } from "@/components/days/day-13";
 
 export const adventDays: DayExperience[] = [
   {
@@ -72,6 +73,11 @@ export const adventDays: DayExperience[] = [
     day: 12,
     title: "Cápsula del tiempo",
     Component: Day12,
+  },
+  {
+    day: 13,
+    title: "Tres cartas para cuando las necesites",
+    Component: Day13,
   },
 ];
 
